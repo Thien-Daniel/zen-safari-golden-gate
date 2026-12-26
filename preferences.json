@@ -1,0 +1,8 @@
+[
+  {
+    "property": "uc.safari.horizontal-tabs",
+    "label": "Horizontal Safari-style tabs",
+    "type": "checkbox",
+    "defaultValue": false
+  }
+]

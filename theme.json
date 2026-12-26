@@ -1,0 +1,13 @@
+{
+  "id": "zen-safari-golden-gate",
+  "name": "Safari Golden Gate",
+  "description": "macOS 27 Golden Gate Safari top bar & Start Page for Zen Browser with vertical/horizontal tab toggle.",
+  "homepage": "https://github.com/Thien-Daniel/zen-safari-golden-gate",
+  "style": "https://raw.githubusercontent.com/Thien-Daniel/zen-safari-golden-gate/main/userChrome.css",
+  "preferences": "https://raw.githubusercontent.com/Thien-Daniel/zen-safari-golden-gate/main/preferences.json",
+  "readme": "https://raw.githubusercontent.com/Thien-Daniel/zen-safari-golden-gate/main/README.md",
+  "image": "https://raw.githubusercontent.com/Thien-Daniel/zen-safari-golden-gate/main/assets/preview-topbar.png",
+  "author": "Thien-Daniel",
+  "version": "1.0.0",
+  "tags": ["safari", "macos", "golden-gate", "topbar", "horizontal-tabs"]
+}
