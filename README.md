@@ -1,8 +1,14 @@
+<p align="center">
+  <img src="assets/banner.jpg" alt="Zen to Safari banner" width="420" />
+</p>
+
+<p align="center">
+  <img src="assets/preview-full.png" alt="Zen Browser with Safari Golden Gate top bar and Start Page" />
+</p>
+
 # Zen Safari Golden Gate
 
 A lightweight **macOS 27 Golden Gate Safari** top bar and Start Page theme for **Zen Browser** (1.28b+), designed to pair cleanly with **WacOS** traffic lights while keeping Zen's native vertical tabs intact by default.
-
-![Top bar preview](assets/preview-topbar.png)
 
 ## Features
 
