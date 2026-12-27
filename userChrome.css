@@ -71,6 +71,8 @@
   border: none !important;
   box-shadow: none !important;
   min-height: var(--sf-bar-h) !important;
+  width: 100% !important;
+  flex: 1 1 auto !important;
   padding: 0 10px !important;
   display: flex !important;
   align-items: center !important;
@@ -97,6 +99,8 @@
   display: flex !important;
   align-items: center !important;
   gap: 8px !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
   width: 100% !important;
 }
 
@@ -192,8 +196,17 @@
 }
 
 /* Leave comfortable vertical room in sidebar header for WacOS traffic lights */
-#zen-sidebar-top-buttons {
+#navigator-toolbox #zen-sidebar-top-buttons {
   min-height: 40px !important;
+}
+
+/* Zen prepends #zen-sidebar-top-buttons into #nav-bar when collapsed; hide it so it cannot shove #nav-bar right */
+#nav-bar > #zen-sidebar-top-buttons {
+  display: none !important;
+  flex: 0 0 0 !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
 }
 
 /* If user drags Workspaces button onto top bar, style it as "Personal v" pill */
