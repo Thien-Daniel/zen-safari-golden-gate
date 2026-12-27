@@ -1,0 +1,109 @@
+name: Release Zen Safari Golden Gate
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+        type: string
+      title:
+        description: 'Release title (optional, defaults to Zen Safari Golden Gate <tag>)'
+        required: false
+        default: ''
+        type: string
+      target_sha:
+        description: 'Target commit SHA (optional, defaults to current commit)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout target commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.target_sha || github.sha }}
+
+      - name: Package theme zip
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          TAG="${INPUT_TAG}"
+          if [ "$EVENT_NAME" = "push" ]; then
+            TAG="$REF_NAME"
+          fi
+          ZIP_NAME="zen-safari-golden-gate-${TAG}.zip"
+          zip "$ZIP_NAME" \
+            install.ps1 \
+            toggle-tabs.ps1 \
+            userChrome.css \
+            userContent.css \
+            theme.json \
+            preferences.json \
+            README.md \
+            LICENSE
+          ls -lh "$ZIP_NAME"
+          test -s "$ZIP_NAME"
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          echo "ZIP_NAME=$ZIP_NAME" >> "$GITHUB_ENV"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_TITLE: ${{ inputs.title }}
+          TARGET_SHA: ${{ inputs.target_sha }}
+        run: |
+          TITLE="${INPUT_TITLE:-Zen Safari Golden Gate ${TAG}}"
+          cat <<'EOF' > release-notes.md
+          ## Zen Safari Golden Gate (macOS 27 Safari Theme for Zen Browser 1.28b+)
+
+          A lightweight **macOS 27 Golden Gate Safari** top bar & Start Page theme for **Zen Browser**, designed to pair cleanly with **WacOS** while keeping Zen's native vertical tabs intact by default.
+
+          ### Quick Install (Windows) / Cài đặt nhanh
+          1. Download and extract **`zen-safari-golden-gate-v1.0.0.zip`** (from Assets below).
+          2. Open PowerShell inside the extracted folder and run:
+             ```powershell
+             powershell -ExecutionPolicy Bypass -File .\install.ps1
+             ```
+          3. Restart Zen Browser (the script closes and updates your active Zen profile automatically).
+
+          - **Toggle Vertical ↔ Horizontal Tabs:** Open `about:config` → toggle `uc.safari.horizontal-tabs`, or run:
+            ```powershell
+            powershell -ExecutionPolicy Bypass -File .\toggle-tabs.ps1
+            ```
+          - **Uninstall & restore original CSS/prefs:**
+            ```powershell
+            powershell -ExecutionPolicy Bypass -File .\install.ps1 -Uninstall
+            ```
+
+          ### Highlights / Tính năng nổi bật
+          - **Golden Gate Top Bar (`userChrome.css`):** Circular `36×36px` capsule buttons, paired Back/Forward pill, centered URL bar (stays centered even when vertical sidebar is collapsed), automatic Light & Dark mode, and clean WacOS traffic-light spacing in Compact Mode.
+          - **Safari Start Page (`userContent.css`):** Clean New Tab without duplicate logo/search box, rounded `68×68px` Favorites tiles, glass Recent Activity cards.
+          - **Opt-in Horizontal Tabs:** Vertical tabs stay untouched by default; switch to Safari horizontal tabs anytime via `uc.safari.horizontal-tabs` or `toggle-tabs.ps1`.
+          EOF
+
+          ARGS=(
+            "$TAG"
+            --repo "$GITHUB_REPOSITORY"
+            --title "$TITLE"
+            --notes-file release-notes.md
+            --latest
+          )
+          if [ "$EVENT_NAME" != "push" ] && [ -n "$TARGET_SHA" ]; then
+            ARGS+=(--target "$TARGET_SHA")
+          fi
+
+          gh release create "${ARGS[@]}" "$ZIP_NAME"
