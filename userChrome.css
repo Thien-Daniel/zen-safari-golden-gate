@@ -76,12 +76,18 @@
   padding: 0 10px !important;
   display: flex !important;
   align-items: center !important;
-  transition: padding-left 160ms ease !important;
 }
 
 /* Reserve room for WacOS 3 traffic lights when vertical sidebar is collapsed */
 :root[zen-compact-mode="true"] #nav-bar {
   padding-left: 92px !important;
+}
+
+/* Avoid competing CSS transitions during Zen's compact-mode sidebar toggle */
+:root[zen-compact-animating="true"] #nav-bar,
+:root[zen-compact-animating="true"] #urlbar > #urlbar-background,
+:root[zen-compact-animating="true"] #urlbar .urlbar-background {
+  transition: none !important;
 }
 
 /* Hide native Windows caption buttons (- [] x) across navbar and toolbox */
@@ -289,7 +295,6 @@
   border-radius: var(--sf-radius) !important;
   corner-shape: round !important;
   box-shadow: var(--sf-pill-shadow) !important;
-  backdrop-filter: blur(20px) !important;
   transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease !important;
 }
 
@@ -326,6 +331,11 @@
   height: var(--sf-pill-h) !important;
   padding: 0 12px !important;
   border: none !important;
+}
+
+/* Promote floating compact-mode vertical sidebar to its own compositor layer */
+:root[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"]) #navigator-toolbox:not([animate="true"]) {
+  will-change: translate;
 }
 
 /* ==========================================================================
