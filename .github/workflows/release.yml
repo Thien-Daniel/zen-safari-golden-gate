@@ -73,7 +73,7 @@ jobs:
           A lightweight **macOS 27 Golden Gate Safari** top bar & Start Page theme for **Zen Browser**, designed to pair cleanly with **WacOS** while keeping Zen's native vertical tabs intact by default.
 
           ### Quick Install (Windows) / Cài đặt nhanh
-          1. Download and extract **`zen-safari-golden-gate-v1.0.0.zip`** (from Assets below).
+          1. Download and extract **`__ZIP_NAME__`** (from Assets below).
           2. Open PowerShell inside the extracted folder and run:
              ```powershell
              powershell -ExecutionPolicy Bypass -File .\install.ps1
@@ -94,6 +94,7 @@ jobs:
           - **Safari Start Page (`userContent.css`):** Clean New Tab without duplicate logo/search box, rounded `68×68px` Favorites tiles, glass Recent Activity cards.
           - **Opt-in Horizontal Tabs:** Vertical tabs stay untouched by default; switch to Safari horizontal tabs anytime via `uc.safari.horizontal-tabs` or `toggle-tabs.ps1`.
           EOF
+          sed -i "s/__ZIP_NAME__/${ZIP_NAME}/g" release-notes.md
 
           ARGS=(
             "$TAG"
