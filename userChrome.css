@@ -58,12 +58,82 @@
    Section 1: macOS 27 Safari Top Bar (vertical tabs untouched by default)
    ========================================================================== */
 
+/* Full-width top bar (Row 1) above vertical sidebar + web content (Row 2) */
+:root:not([inDOMFullscreen="true"]):not([popup-window]):not([customizing]) {
+  & #browser {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) !important;
+    grid-template-rows: auto minmax(0, 1fr) !important;
+  }
+
+  & #zen-appcontent-wrapper {
+    display: contents !important;
+  }
+
+  & #zen-appcontent-navbar-wrapper {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    position: relative !important;
+    z-index: 5 !important;
+  }
+
+  & #navigator-toolbox {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+  }
+
+  & #zen-tabbox-wrapper {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+  }
+}
+
+:root[zen-right-side="true"]:not([inDOMFullscreen="true"]):not([popup-window]):not([customizing]) {
+  & #browser {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+  }
+
+  & #zen-tabbox-wrapper {
+    grid-column: 1 !important;
+  }
+
+  & #navigator-toolbox {
+    grid-column: 2 !important;
+  }
+}
+
+:root:not([zen-compact-mode="true"]):not([inDOMFullscreen="true"]):not([popup-window]):not([customizing]) #navigator-toolbox {
+  min-height: 0 !important;
+  height: 100% !important;
+}
+
+/* Clear Zen's collapsed-sidebar top offset so vertical tabs sit flush under the top bar */
+#navigator-toolbox #titlebar {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+/* Float compact-mode vertical sidebar cleanly below the 50px top bar */
+:root[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"]) #navigator-toolbox:not([animate="true"]) {
+  height: calc(100% - var(--sf-bar-h) - 8px) !important;
+  margin-top: 0 !important;
+  bottom: 4px !important;
+}
+
 #zen-appcontent-navbar-wrapper,
 #zen-appcontent-navbar-container {
   background: var(--sf-bar-bg) !important;
   border-bottom: 1px solid var(--sf-bar-line) !important;
   box-shadow: none !important;
   min-height: var(--sf-bar-h) !important;
+}
+
+#zen-appcontent-navbar-container {
+  display: flex !important;
+  align-items: center !important;
 }
 
 #nav-bar {
@@ -74,28 +144,118 @@
   width: 100% !important;
   flex: 1 1 auto !important;
   padding: 0 10px !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
   display: flex !important;
   align-items: center !important;
+  -moz-window-dragging: drag !important;
 }
 
-/* Reserve room for WacOS 3 traffic lights when vertical sidebar is collapsed */
-:root[zen-compact-mode="true"] #nav-bar {
-  padding-left: 92px !important;
-}
-
-/* Hide native Windows caption buttons (- [] x) across navbar and toolbox */
-#nav-bar .titlebar-buttonbox-container,
-#zen-appcontent-navbar-wrapper .titlebar-buttonbox-container,
-#zen-appcontent-navbar-container .titlebar-buttonbox-container,
+/* Hide stray Windows caption buttons and spacers outside the top bar left slot */
 #navigator-toolbox .titlebar-buttonbox-container,
 #titlebar .titlebar-buttonbox-container,
 #TabsToolbar .titlebar-buttonbox-container,
 #zen-sidebar-top-buttons .titlebar-buttonbox-container,
+#nav-bar .titlebar-spacer[type="pre-tabs"],
 #nav-bar .titlebar-spacer[type="post-tabs"] {
   display: none !important;
   width: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
+}
+
+/* CSS-native macOS traffic lights on the far left of #nav-bar (Windows/Linux) */
+@media not (-moz-platform: macos) {
+  :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container {
+    display: flex !important;
+    align-items: center !important;
+    order: -10 !important;
+    flex: 0 0 auto !important;
+    margin: 0 12px 0 4px !important;
+    padding: 0 !important;
+    height: var(--sf-bar-h) !important;
+  }
+
+  :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container .titlebar-buttonbox {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px !important;
+    appearance: none !important;
+  }
+
+  :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container .titlebar-button {
+    appearance: none !important;
+    width: 12px !important;
+    height: 12px !important;
+    min-width: 12px !important;
+    min-height: 12px !important;
+    border-radius: 50% !important;
+    corner-shape: round !important;
+    list-style-image: none !important;
+    background-image: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container .titlebar-button > .toolbarbutton-icon {
+    display: none !important;
+  }
+
+  :root[sizemode="maximized"] :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container .titlebar-max,
+  :root:not([sizemode="maximized"]) :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container .titlebar-restore {
+    display: none !important;
+  }
+
+  :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container .titlebar-close {
+    order: 1 !important;
+    background-color: #ff5f57 !important;
+    border: 0.5px solid rgba(0, 0, 0, 0.16) !important;
+  }
+
+  :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container .titlebar-min {
+    order: 2 !important;
+    background-color: #febc2e !important;
+    border: 0.5px solid rgba(0, 0, 0, 0.16) !important;
+  }
+
+  :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container :is(.titlebar-max, .titlebar-restore) {
+    order: 3 !important;
+    background-color: #28c840 !important;
+    border: 0.5px solid rgba(0, 0, 0, 0.16) !important;
+  }
+
+  :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container .titlebar-buttonbox:hover .titlebar-button::before {
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    display: block !important;
+    text-align: center !important;
+  }
+
+  :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container .titlebar-buttonbox:hover .titlebar-close::before {
+    content: "×" !important;
+    color: rgba(77, 0, 0, 0.8) !important;
+  }
+
+  :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container .titlebar-buttonbox:hover .titlebar-min::before {
+    content: "−" !important;
+    color: rgba(153, 87, 0, 0.85) !important;
+  }
+
+  :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container .titlebar-buttonbox:hover :is(.titlebar-max, .titlebar-restore)::before {
+    content: "+" !important;
+    color: rgba(0, 101, 0, 0.85) !important;
+  }
+
+  :root:-moz-window-inactive :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container .titlebar-button {
+    background-color: rgba(128, 128, 128, 0.35) !important;
+    border-color: rgba(128, 128, 128, 0.2) !important;
+  }
 }
 
 #nav-bar-customization-target {
@@ -105,6 +265,16 @@
   flex: 1 1 auto !important;
   min-width: 0 !important;
   width: 100% !important;
+  -moz-window-dragging: drag !important;
+}
+
+#nav-bar toolbarbutton,
+#nav-bar #urlbar-container,
+#nav-bar #urlbar,
+#nav-bar #PanelUI-button,
+#nav-bar .titlebar-buttonbox-container,
+#zen-appcontent-navbar-container .titlebar-buttonbox-container {
+  -moz-window-dragging: no-drag !important;
 }
 
 /* Paired Back / Forward pill (< | >) with inset vertical divider */
@@ -198,18 +368,31 @@
   align-items: center !important;
 }
 
-/* Leave comfortable vertical room in sidebar header for WacOS traffic lights */
-#navigator-toolbox #zen-sidebar-top-buttons {
-  min-height: 40px !important;
-}
-
-/* Zen prepends #zen-sidebar-top-buttons into #nav-bar when collapsed; hide it so it cannot shove #nav-bar right */
-#nav-bar > #zen-sidebar-top-buttons {
+/* Hide empty #zen-sidebar-top-buttons, keep visible if buttons remain inside */
+#navigator-toolbox #zen-sidebar-top-buttons:not(:has(toolbarbutton)),
+#nav-bar > #zen-sidebar-top-buttons:not(:has(toolbarbutton)) {
   display: none !important;
   flex: 0 0 0 !important;
   width: 0 !important;
   min-width: 0 !important;
   min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+#nav-bar > #zen-sidebar-top-buttons:has(toolbarbutton) {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  max-width: max-content !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 6px 0 0 !important;
+}
+
+#nav-bar > #zen-sidebar-top-buttons #zen-sidebar-top-buttons-separator {
+  display: none !important;
 }
 
 /* If user drags Workspaces button onto top bar, style it as "Personal v" pill */
@@ -333,6 +516,7 @@
 @media -moz-pref("uc.safari.horizontal-tabs") {
   /* Shadow DOM <slot> rule must stay outside :root because selectors do not
      cross the shadow boundary, while custom properties inherit through it. */
+  scrollbox[part="scrollbox"] > slot[part="items-wrapper"],
   scrollbox[smoothscroll="true"] > slot[part="items-wrapper"] {
     flex-direction: var(--sf-htab-slot-direction, revert) !important;
     align-items: var(--sf-htab-slot-align, revert) !important;
@@ -342,19 +526,16 @@
     --sf-htab-bar-h: 38px;
     --sf-htab-h: 28px;
 
-    /* 2-row Safari chrome order: Row 1 = Nav Bar, Row 2 = Tab Strip, Row 3 = Content */
+    /* 3-row single-column Grid: Row 1 = Nav Bar, Row 2 = Tab Strip, Row 3 = Content */
     & #browser {
-      display: flex !important;
-      flex-direction: column !important;
-    }
-
-    & #zen-appcontent-wrapper {
-      display: contents !important;
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) !important;
+      grid-template-rows: auto auto minmax(0, 1fr) !important;
     }
 
     & #zen-appcontent-navbar-wrapper {
-      order: 1 !important;
-      flex: 0 0 auto !important;
+      grid-column: 1 !important;
+      grid-row: 1 !important;
       width: 100% !important;
       position: relative !important;
       z-index: 5 !important;
@@ -365,17 +546,9 @@
       border-bottom: none !important;
     }
 
-    /* Reserve room for WacOS traffic lights on Row 1 and clear collapsed-sidebar offsets */
-    & #nav-bar {
-      padding-left: 92px !important;
-      margin-left: 0 !important;
-      margin-right: 0 !important;
-      width: 100% !important;
-    }
-
     & #navigator-toolbox {
-      order: 2 !important;
-      flex: 0 0 auto !important;
+      grid-column: 1 !important;
+      grid-row: 2 !important;
       display: flex !important;
       flex-direction: row !important;
       align-items: center !important;
@@ -397,29 +570,12 @@
     }
 
     & #zen-tabbox-wrapper {
-      order: 3 !important;
-      flex: 1 1 auto !important;
+      grid-column: 1 !important;
+      grid-row: 3 !important;
       width: 100% !important;
       min-height: 0 !important;
       margin: 0 !important;
       z-index: 1 !important;
-    }
-
-    /* Hide vertical-sidebar-only furniture */
-    & #zen-sidebar-top-buttons,
-    & #zen-sidebar-splitter,
-    & #zen-toolbar-background,
-    & #zen-overflow-extensions-list,
-    & #zen-media-controls-toolbar,
-    & #zen-current-workspace-indicator-container,
-    & .zen-current-workspace-indicator,
-    & .zen-workspace-empty-space,
-    & .zen-workspace-scroll-to-tab,
-    & .pinned-tabs-container-separator,
-    & .space-fake-collapsible-start,
-    & #TabsToolbar-customization-target::after,
-    & #zen-expand-sidebar-button {
-      display: none !important;
     }
 
     /* Horizontal tab strip containers */
@@ -504,7 +660,7 @@
       overflow: hidden !important;
     }
 
-    & .zen-workspace-tabs-section:not(.zen-essentials-container) {
+    & .zen-workspace-tabs-section:not(.zen-essentials-container):not(.zen-current-workspace-indicator) {
       display: flex !important;
       flex-direction: row !important;
       align-items: center !important;
@@ -727,6 +883,24 @@
     & #tabs-newtab-button,
     & #zen-workspaces-button {
       -moz-window-dragging: no-drag !important;
+    }
+
+    /* Hide vertical-sidebar-only furniture (keep LAST to win specificity & order) */
+    & #zen-sidebar-top-buttons,
+    & #zen-sidebar-splitter,
+    & #zen-toolbar-background,
+    & #zen-overflow-extensions-list,
+    & #zen-media-controls-toolbar,
+    & #zen-current-workspace-indicator-container,
+    & .zen-current-workspace-indicator,
+    & .zen-workspace-tabs-section.zen-current-workspace-indicator,
+    & .zen-workspace-empty-space,
+    & .zen-workspace-scroll-to-tab,
+    & .pinned-tabs-container-separator,
+    & .space-fake-collapsible-start,
+    & #TabsToolbar-customization-target::after,
+    & #zen-expand-sidebar-button {
+      display: none !important;
     }
   }
 

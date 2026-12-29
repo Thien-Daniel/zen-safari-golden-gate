@@ -116,6 +116,8 @@ if ($Uninstall) {
     }
 
     $content = Set-JsPref $content "toolkit.legacyUserProfileCustomizations.stylesheets" "true"
+    $content = Set-JsPref $content "browser.tabs.inTitlebar" "1"
+    $content = Set-JsPref $content "zen.view.experimental-no-window-controls" "false"
     $content = Set-JsPref $content "zen.view.use-single-toolbar" "false"
     $content = Set-JsPref $content "zen.urlbar.behavior" '"normal"'
     $content = Set-JsPref $content "zen.urlbar.replace-newtab" "false"
