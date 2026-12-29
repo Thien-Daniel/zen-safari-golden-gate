@@ -186,10 +186,13 @@
 
   :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container .titlebar-button {
     appearance: none !important;
+    box-sizing: border-box !important;
     width: 12px !important;
     height: 12px !important;
     min-width: 12px !important;
     min-height: 12px !important;
+    max-width: 12px !important;
+    max-height: 12px !important;
     border-radius: 50% !important;
     corner-shape: round !important;
     list-style-image: none !important;
@@ -198,11 +201,16 @@
     align-items: center !important;
     justify-content: center !important;
     position: relative !important;
+    overflow: hidden !important;
     padding: 0 !important;
     margin: 0 !important;
   }
 
-  :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container .titlebar-button > .toolbarbutton-icon {
+  /* Hide legacy icons and Firefox 141+ Windows ::before / ::after caption glyphs */
+  :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container .titlebar-button > :is(.toolbarbutton-icon, image),
+  :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container .titlebar-button::before,
+  :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container .titlebar-button::after {
+    content: none !important;
     display: none !important;
   }
 
@@ -211,29 +219,41 @@
     display: none !important;
   }
 
-  :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container .titlebar-close {
+  :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container .titlebar-close,
+  :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container .titlebar-close:hover {
     order: 1 !important;
     background-color: #ff5f57 !important;
     border: 0.5px solid rgba(0, 0, 0, 0.16) !important;
   }
 
-  :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container .titlebar-min {
+  :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container .titlebar-min,
+  :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container .titlebar-min:hover {
     order: 2 !important;
     background-color: #febc2e !important;
     border: 0.5px solid rgba(0, 0, 0, 0.16) !important;
   }
 
-  :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container :is(.titlebar-max, .titlebar-restore) {
+  :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container :is(.titlebar-max, .titlebar-restore),
+  :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container :is(.titlebar-max, .titlebar-restore):hover {
     order: 3 !important;
     background-color: #28c840 !important;
     border: 0.5px solid rgba(0, 0, 0, 0.16) !important;
   }
 
+  :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container .titlebar-button:active {
+    filter: brightness(0.85) !important;
+  }
+
   :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container .titlebar-buttonbox:hover .titlebar-button::before {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100% !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif !important;
     font-size: 9px !important;
     font-weight: 700 !important;
     line-height: 1 !important;
-    display: block !important;
     text-align: center !important;
   }
 
@@ -252,7 +272,7 @@
     color: rgba(0, 101, 0, 0.85) !important;
   }
 
-  :root:-moz-window-inactive :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container .titlebar-button {
+  :root:-moz-window-inactive :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container .titlebar-buttonbox:not(:hover) .titlebar-button {
     background-color: rgba(128, 128, 128, 0.35) !important;
     border-color: rgba(128, 128, 128, 0.2) !important;
   }
