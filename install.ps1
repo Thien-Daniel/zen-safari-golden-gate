@@ -1,8 +1,10 @@
-# Install or uninstall macOS 27 Golden Gate Safari theme for Zen Browser.
+# Install, clean-install, or uninstall macOS 27 Golden Gate Safari theme for Zen Browser.
 # Usage: .\install.ps1
+#        .\install.ps1 -Clean
 #        .\install.ps1 -Uninstall
 param(
-    [switch]$Uninstall
+    [switch]$Uninstall,
+    [switch]$Clean
 )
 
 $ErrorActionPreference = "Stop"
@@ -104,6 +106,22 @@ if ($Uninstall) {
     Write-Host "Uninstalled Zen Safari Golden Gate theme from $profileDir"
 } else {
     New-Item -ItemType Directory -Path $chromeDir -Force | Out-Null
+    if ($Clean) {
+        $oldFiles = @(
+            (Join-Path $profileDir "user.js"),
+            (Join-Path $chromeDir "userChrome.css"),
+            (Join-Path $chromeDir "userContent.css"),
+            (Join-Path $chromeDir "userChrome.css.bak-pre-safari"),
+            (Join-Path $chromeDir "userContent.css.bak-pre-safari")
+        )
+        foreach ($oldPath in $oldFiles) {
+            if (Test-Path $oldPath) {
+                Remove-Item $oldPath -Force
+                Write-Host "Removed old custom file: $oldPath"
+            }
+        }
+    }
+
     foreach ($file in @("userChrome.css", "userContent.css")) {
         $src = Join-Path $scriptDir $file
         $dst = Join-Path $chromeDir $file
@@ -121,7 +139,7 @@ if ($Uninstall) {
     $content = Set-JsPref $content "zen.view.use-single-toolbar" "false"
     $content = Set-JsPref $content "zen.urlbar.behavior" '"normal"'
     $content = Set-JsPref $content "zen.urlbar.replace-newtab" "false"
-    if ($content -notmatch 'user_pref\("uc\.safari\.horizontal-tabs",') {
+    if ($Clean -or ($content -notmatch 'user_pref\("uc\.safari\.horizontal-tabs",')) {
         $content = Set-JsPref $content "uc.safari.horizontal-tabs" "false"
     }
     $content = Set-JsPref $content "browser.newtabpage.activity-stream.showSearch" "false"

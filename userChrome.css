@@ -166,7 +166,7 @@
 
 /* CSS-native macOS traffic lights on the far left of #nav-bar (Windows/Linux) */
 @media not (-moz-platform: macos) {
-  :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container {
+  :root#main-window :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container {
     display: flex !important;
     align-items: center !important;
     order: -10 !important;
@@ -380,7 +380,7 @@
   margin: 0 !important;
 }
 
-#nav-bar > #zen-sidebar-top-buttons:has(toolbarbutton) {
+:root#main-window #nav-bar > #zen-sidebar-top-buttons:has(toolbarbutton) {
   display: inline-flex !important;
   align-items: center !important;
   flex: 0 0 auto !important;
@@ -388,6 +388,7 @@
   max-width: max-content !important;
   min-height: 0 !important;
   padding: 0 !important;
+  padding-inline-start: 0 !important;
   margin: 0 6px 0 0 !important;
 }
 

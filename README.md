@@ -33,6 +33,12 @@ cd zen-safari-golden-gate
 .\install.ps1
 ```
 
+To clean-install (remove old `user.js`, `userChrome.css`, `userContent.css`, and old backups, and reset `uc.safari.horizontal-tabs` to `false`):
+
+```powershell
+.\install.ps1 -Clean
+```
+
 To uninstall and restore your original CSS/prefs:
 
 ```powershell
